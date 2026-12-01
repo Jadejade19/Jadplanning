@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d4aff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>kinéjade</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">K</div><div><h1>kinéjade</h1><p>Ton calendrier de révision</p></div></div>
+  <button id="installBtn" class="ghost hidden">＋ Installer</button>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">1er décembre → 1er février</div>
+    <h2>Avance, coche, maîtrise.</h2>
+    <p>Un calendrier simple pour suivre tes QCM, cas cliniques, cours d’ortho et ton projet éduc.</p>
+  </div>
+  <div class="today-card"><span>Aujourd’hui</span><strong id="todayLabel"></strong></div>
+</section>
+
+<section class="stats" id="stats"></section>
+
+<section class="toolbar">
+  <div class="segmented" id="viewSwitcher">
+    <button data-view="day">Jour</button>
+    <button data-view="week">Semaine</button>
+    <button data-view="month" class="active">Mois</button>
+    <button data-view="2months">2 mois</button>
+  </div>
+  <div class="toolbar-right">
+    <button id="prevBtn" class="icon-btn">‹</button>
+    <button id="todayBtn" class="soft-btn">Aujourd’hui</button>
+    <button id="nextBtn" class="icon-btn">›</button>
+    <button id="settingsBtn" class="soft-btn">⚙ Réglages</button>
+  </div>
+</section>
+
+<section class="calendar-wrap">
+  <div class="calendar-head">
+    <h3 id="periodTitle"></h3>
+    <div class="legend">
+      <span><i class="dot neuro"></i>Neuro</span>
+      <span><i class="dot respi"></i>Respi</span>
+      <span><i class="dot yellow"></i>Géria / Ortho / Sport</span>
+    </div>
+  </div>
+  <div id="calendar"></div>
+</section>
+
+<section class="details" id="details"></section>
+</main>
+
+<dialog id="settingsDialog">
+  <form method="dialog" id="settingsForm">
+    <div class="dialog-head"><h3>Réglages de kinéjade</h3><button value="cancel" class="x">×</button></div>
+    <label>Objectif QCM total<input id="qcmGoal" type="number" min="1"></label>
+    <label>QCM par jour<input id="qcmDaily" type="number" min="0"></label>
+    <label>Cas cliniques par jour<input id="casesDaily" type="number" min="0"></label>
+    <label>Projet éduc — nombre d’activités<input id="educCount" type="number" min="1" max="20"></label>
+    <div id="educNames"></div>
+    <div class="dialog-actions"><button value="cancel" class="soft-btn">Annuler</button><button id="saveSettings" value="default" class="primary">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog id="dayDialog">
+  <form method="dialog" id="dayForm">
+    <div class="dialog-head"><h3 id="dayTitle"></h3><button value="cancel" class="x">×</button></div>
+    <div id="dayContent"></div>
+    <div class="dialog-actions"><button value="cancel" class="soft-btn">Fermer</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
